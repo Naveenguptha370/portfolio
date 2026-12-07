@@ -20,7 +20,6 @@ body{margin:0;background:#0b0b0c}
 a{color:#f4f4f4;text-decoration:none}a:hover{color:#ff4d55}
 button{font:inherit;color:inherit;cursor:pointer;border:0;background:none;padding:0}
 .h{font-family:'Bebas Neue',sans-serif;font-weight:400;letter-spacing:1px}
-@property --n{syntax:'<integer>';inherits:false;initial-value:0}
 @keyframes pop{from{opacity:0;transform:translateY(40px) scale(.7)}to{opacity:1;transform:none}}
 @keyframes up{from{opacity:0;transform:translateY(46px)}to{opacity:1;transform:none}}
 @keyframes fade{from{opacity:0}to{opacity:1}}
@@ -31,7 +30,6 @@ button{font:inherit;color:inherit;cursor:pointer;border:0;background:none;paddin
 @keyframes mq{to{transform:translateX(-50%)}}
 @keyframes type{from{width:0}to{width:26ch}}
 @keyframes blink{50%{border-color:transparent}}
-@keyframes cnt{to{--n:var(--to)}}
 @keyframes draw{from{transform:scaleY(0)}to{transform:scaleY(1)}}
 .in{animation:fade 1s both}.pop{animation:pop .8s cubic-bezier(.2,.9,.3,1.2) both}
 .up{animation:up .9s cubic-bezier(.2,.8,.2,1) both}
@@ -39,10 +37,11 @@ button{font:inherit;color:inherit;cursor:pointer;border:0;background:none;paddin
 @supports (animation-timeline:view()){.rv{animation:up linear both;animation-timeline:view();animation-range:entry 0% entry 100%}}
 .blob{position:absolute;border-radius:50%;filter:blur(90px);animation:blob 14s ease-in-out infinite}
 .ty{display:inline-block;overflow:hidden;white-space:nowrap;border-right:3px solid #ff4d55;width:0;font-family:'IBM Plex Mono',monospace;animation:type 2.4s steps(26) 1.2s forwards,blink .8s step-end infinite}
-.cn{--n:0;animation:cnt 2.2s ease-out .6s forwards}.cn::after{counter-reset:n var(--n);content:counter(n)}
 .tile{transition:transform .35s cubic-bezier(.2,.9,.3,1.3)}.tile:hover{transform:scale(1.14) translateY(-6px)}.tile:hover .av{outline:4px solid #fff;box-shadow:0 0 60px rgba(229,9,20,.6)}
 .pc{position:relative;overflow:hidden;background:#17171a;border:1px solid #2a2a2e;border-radius:12px;transition:transform .4s cubic-bezier(.2,.9,.3,1.2),box-shadow .4s,border-color .4s}
 .pc:hover{transform:translateY(-12px) scale(1.03);box-shadow:0 34px 60px rgba(229,9,20,.28);border-color:#e50914}
+.pc summary{list-style:none;cursor:pointer}.pc summary::-webkit-details-marker{display:none}.pc summary:focus-visible{outline:2px solid #ff6b72;outline-offset:-3px}
+.pc .close-details{display:none}.pc[open] .open-details{display:none}.pc[open] .close-details{display:inline}
 .pc::after{content:'';position:absolute;top:0;left:-80%;width:50%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.16),transparent);transform:skewX(-20deg);transition:left .8s}.pc:hover::after{left:140%}
 .pc:nth-child(6n+1) .t{background:linear-gradient(135deg,#b3121c,#3a0508)}.pc:nth-child(6n+2) .t{background:linear-gradient(135deg,#d97706,#4a1d03)}.pc:nth-child(6n+3) .t{background:linear-gradient(135deg,#7c1d6f,#1f0a2e)}.pc:nth-child(6n+4) .t{background:linear-gradient(135deg,#0f766e,#052e2b)}.pc:nth-child(6n+5) .t{background:linear-gradient(135deg,#1d4ed8,#0b1b4a)}.pc:nth-child(6n+6) .t{background:linear-gradient(135deg,#4d7c0f,#1a2e05)}
 .mq{display:flex;gap:14px;width:max-content;animation:mq 38s linear infinite}.mq.r{animation-direction:reverse;animation-duration:46s}
@@ -121,7 +120,7 @@ button{font:inherit;color:inherit;cursor:pointer;border:0;background:none;paddin
 <div style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:10px">
 <sc-for list="{{stats}}" as="s" hint-placeholder-count="4">
 <div class="rv" style="background:#141417;border:1px solid #2a2a2e;border-radius:12px;padding:24px">
-<div class="h" style="font-size:68px;line-height:1;color:#ff4d55"><span class="cn" style="--to:{{s.to}}"></span>{{s.suffix}}</div>
+<div class="h" style="font-size:68px;line-height:1;color:#ff4d55">{{s.to}}{{s.suffix}}</div>
 <div style="font-size:13px;color:#a3a3a8;margin-top:8px;line-height:1.4">{{s.label}}</div>
 </div>
 </sc-for>
@@ -143,14 +142,24 @@ button{font:inherit;color:inherit;cursor:pointer;border:0;background:none;paddin
 <div class="rv" style="color:#a3a3a8;font-size:14px;margin-bottom:22px">Six builds across data, NLP, computer vision and mobile.</div>
 <div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px">
 <sc-for list="{{projects}}" as="pr" hint-placeholder-count="6">
-<div class="pc rv">
+<details class="pc rv">
+<summary>
 <div class="t" style="height:140px;display:flex;align-items:flex-end;padding:14px 18px;box-sizing:border-box"><span class="h" style="font-size:92px;line-height:.8;color:rgba(255,255,255,.93)">{{pr.n}}</span></div>
 <div style="padding:18px">
 <div style="font-weight:600;font-size:17px;line-height:1.3">{{pr.title}}</div>
 <div style="font-size:12px;color:#ff8a90;margin-top:6px;font-weight:500">{{pr.tags}}</div>
 <div style="font-size:14px;line-height:1.55;color:#c4c4c8;margin-top:10px">{{pr.desc}}</div>
+<div class="open-details" style="font-size:12px;color:#ff8a90;font-weight:600;margin-top:14px">View project details +</div>
+<div class="close-details" style="font-size:12px;color:#ff8a90;font-weight:600;margin-top:14px">Hide project details −</div>
 </div>
+</summary>
+<div style="padding:0 18px 20px;border-top:1px solid #2a2a2e;font-size:13px;line-height:1.6;color:#c4c4c8">
+<div style="font-weight:600;color:#f4f4f4;margin-top:14px">Workflow</div>
+<div>{{pr.workflow}}</div>
+<div style="font-weight:600;color:#f4f4f4;margin-top:12px">Practical note</div>
+<div>{{pr.note}}</div>
 </div>
+</details>
 </sc-for>
 </div>
 
@@ -233,12 +242,12 @@ stats: [
 rowA: skills.concat(skills),
 rowB: tools.concat(tools),
 projects: [
-{ n: '1', title: 'YouTube Channel Performance Dashboard', tags: 'Power BI · Python · Excel', desc: 'Interactive dashboard tracking views, watch time, subscriber growth and engagement KPIs, with dynamic slicers and DAX metrics.' },
-{ n: '2', title: 'Netflix Recommendation System', tags: 'Python · Scikit-learn · NLP', desc: 'Content-based engine using TF-IDF and cosine similarity on 8,000+ titles to return top-10 recommendations.' },
-{ n: '3', title: 'Global Commodity Price Analysis', tags: 'Power BI · Excel', desc: 'Tracks 50+ commodity price trends over 5+ years with YoY growth, moving averages and volatility measures in DAX.' },
-{ n: '4', title: 'Mood-Based AI Agent', tags: 'Python · NLP · Generative AI', desc: 'End-to-end agent that detects mood through sentiment analysis and replies with RAG-based, prompt-engineered responses.' },
-{ n: '5', title: 'Waste Classification System', tags: 'Deep Learning · Computer Vision', desc: 'Image classifier that sorts waste into E-waste, dry, wet and medical categories for smarter segregation.' },
-{ n: '6', title: 'Music Player App', tags: 'Android Studio · Java', desc: 'Fully functional Android music player with playlist management, playback controls and a clean interface.' }
+{ n: '1', title: 'YouTube Channel Performance Dashboard', tags: 'Power BI · Python · Excel', desc: 'Interactive dashboard tracking views, watch time, subscriber growth and engagement KPIs, with dynamic slicers and DAX metrics.', workflow: 'Prepare channel or video performance data, define consistent time-based measures in DAX, then use date and video filters to compare engagement and growth trends.', note: 'Views and watch time measure different things. Comparisons are most useful when date ranges and reporting periods are consistent.' },
+{ n: '2', title: 'Netflix Recommendation System', tags: 'Python · Scikit-learn · NLP', desc: 'Content-based engine using TF-IDF and cosine similarity on 8,000+ titles to return top-10 recommendations.', workflow: 'Convert title text metadata into TF-IDF features, compare titles with cosine similarity, and return the closest matches while excluding the selected title.', note: 'This ranks content similarity, not personal preference or viewing quality. Results depend on the metadata available for each title.' },
+{ n: '3', title: 'Global Commodity Price Analysis', tags: 'Power BI · Excel', desc: 'Tracks 50+ commodity price trends over 5+ years with YoY growth, moving averages and volatility measures in DAX.', workflow: 'Organize price observations by commodity and date, review missing or inconsistent periods, then use DAX measures to compare year-over-year movement and rolling trends.', note: 'Price comparisons need consistent units, currencies and date intervals. Historical movement describes the dataset; it is not a forecast.' },
+{ n: '4', title: 'Mood-Based AI Agent', tags: 'Python · NLP · Generative AI', desc: 'End-to-end agent that detects mood through sentiment analysis and replies with RAG-based, prompt-engineered responses.', workflow: 'Analyze the sentiment of a text message, retrieve relevant context for the response, and use a prompt to guide the language model toward a supportive reply.', note: 'Text sentiment is an imperfect signal, not a reliable assessment of someone’s emotional state. The agent is a prototype, not a mental-health service.' },
+{ n: '5', title: 'Waste Classification System', tags: 'Deep Learning · Computer Vision', desc: 'Image classifier that sorts waste into E-waste, dry, wet and medical categories for smarter segregation.', workflow: 'Train an image classifier on labeled examples from the four categories, then use it to predict a category for a new image.', note: 'Lighting, camera angle and class imbalance can affect predictions. A human should verify uncertain or safety-sensitive sorting decisions.' },
+{ n: '6', title: 'Music Player App', tags: 'Android Studio · Java', desc: 'Fully functional Android music player with playlist management, playback controls and a clean interface.', workflow: 'Build the Android interface in Java, connect playback controls to the player state, and let users organize tracks into playlists.', note: 'Playback behavior depends on the audio files and Android device permissions available to the app.' }
 ],
 certs: ['Data Analytics & Technology · Deloitte','Artificial Intelligence · IBM','Data Visualization · Tata Global','Data Science · Cognifyz','Data Science · Cisco','Data Science · Genz Educatewing','Career Edge · TCS iON','Java Internship · Externs Club']
 };
